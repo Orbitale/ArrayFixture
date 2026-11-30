@@ -1,4 +1,4 @@
-# v1.5.0
+# v1.4.1
 
 * Make project compatible with more versions of its dependencies
 * Fix SQL logger disabling when the entity manager connection is unavailable (edge case with some ORM versions)
