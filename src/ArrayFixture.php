@@ -82,9 +82,11 @@ abstract class ArrayFixture extends BaseAbstractFixture
         if (
             $this->manager instanceof EntityManagerInterface
             && $this->disableLogger()
-            && \method_exists($dbConfiguration = $this->manager->getConnection()->getConfiguration(), 'setSQLLogger')
         ) {
-            $dbConfiguration->setSQLLogger(null);
+            $dbConfiguration = $this->manager->getConnection()?->getConfiguration();
+            if ($dbConfiguration !== null && \method_exists($dbConfiguration, 'setSQLLogger')) {
+                $dbConfiguration->setSQLLogger(null);
+            }
         }
 
         $this->beforeCreatingObjects();

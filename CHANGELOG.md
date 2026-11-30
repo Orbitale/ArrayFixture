@@ -1,3 +1,8 @@
+# v1.5.0
+
+* Make project compatible with more versions of its dependencies
+* Fix SQL logger disabling when the entity manager connection is unavailable (edge case with some ORM versions)
+
 # v1.4.0
 
 * Add "StaticFixture" so that one could use fixtures statically outside the services context.
