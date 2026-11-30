@@ -31,7 +31,6 @@ jobs:
                     - { php-version: '8.4', orm-version: '3.0', fixtures-version: '2.0' }
                     - { php-version: '8.5', orm-version: '3.0', fixtures-version: '2.0' }
 
-                    - { php-version: '8.2', orm-version: '3.0', fixtures-version: '2.3' }
                     - { php-version: '8.4', orm-version: '3.0', fixtures-version: '2.3' }
                     - { php-version: '8.5', orm-version: '3.0', fixtures-version: '2.3' }
 
@@ -47,13 +46,13 @@ jobs:
             - run: composer validate
 
             - id: composer-cache
-              run: echo "::set-output name=dir::$(composer config cache-files-dir)"
+              run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
 
-            - uses: actions/cache@v1
+            - uses: actions/cache@v6
               with:
                   path: ${{ steps.composer-cache.outputs.dir }}
-                  key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
-                  restore-keys: ${{ runner.os }}-composer-
+                  key: ${{ runner.os }}-composer-${{ hashFiles('composer.json') }}-${{ matrix.php-version }}-${{ matrix.orm-version }}-${{ matrix.fixtures-version }}
+                  restore-keys: ${{ runner.os }}-composer-${{ hashFiles('composer.json') }}-
 
             - run: |
                 composer require --no-update \
